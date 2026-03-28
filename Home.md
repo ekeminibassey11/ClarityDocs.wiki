@@ -2,14 +2,19 @@
 
 Here is my text.
 
-| col1 | col2 | col3 |
---- | --- | ---
-| col1 text | col2 text | col3 text |
+| Information Type | Description |
+--- | --- 
+| Concept | Use it to provide |
+| Task | Use it to provide |
+| Reference | Use it to provide |
 
-
+![Image of a bird]()
 
 ## Heading 2
 
 ### Heading 3
 
 Welcome to the ClarityDocs wiki!
+
+[My email](mailto:ekeminibassey11@gmail.com)
+
