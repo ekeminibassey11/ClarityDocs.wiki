@@ -1,0 +1,34 @@
+# Overview
+This documentation will help you know how to create a payout using Circle's API.
+
+## Authentication
+All requests require an API key for authentication. Get your API key from [Sandbox](https://app-sandbox.circle.com/).
+
+**Authorization**: Bearer `<token>` where `<token>` is your auth key.
+
+## Endpoint - Create a Payout
+
+HTTP Request - POST
+
+URL - v1/businessAccount/payouts
+
+### Parameters
+
+| Name | Type | Required | Description |
+--- | --- | --- | --- | 
+| idempotency key | String | Yes | It is a universally unique identifier (UUID) |
+| sourceWalletId | Number | Yes | Universally unique identifier of the sender's wallet |
+| destination | Object | Yes | This is the destination account |
+| destination.**type**  | String  | Yes | Type of payout. Example wire, cubix, sepa |  
+| destination.**id** | String | Yes | Unique system generated identifier for the entity |
+| destination.**name** | String | Yes | Name of bank account |
+| amount | Object | Yes | |
+| amount.**amount** | Number | Yes | Amount of money |
+| amount.**currency** | String | Yes | Currency used |
+|toAmount | Object | Yes | Used when requesting currency exchange |
+|toAmount.**amount** | Number | Yes | Amount of money |
+| toAmount.**currency** | String | Yes | Currency used | 
+| fees | Object | Yes | Fees charged for the transaction |
+| fees.**amount** | String | Yes | Amount of money charged |
+| fees.**currency** | String | Yes | Currency used | 
+
