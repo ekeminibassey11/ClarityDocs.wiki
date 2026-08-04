@@ -14,6 +14,8 @@ URL - v1/businessAccount/payouts
 
 ### Parameters
 
+<img width="665" height="646" alt="JSON Document" src="https://github.com/user-attachments/assets/e042f4ca-db1d-457a-80a7-fd54a987ce97" />
+
 | Name | Type | Required | Description |
 --- | --- | --- | --- | 
 | idempotency key | String | Yes | It is a universally unique identifier (UUID) |
