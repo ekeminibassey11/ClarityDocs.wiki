@@ -36,3 +36,9 @@ URL - v1/businessAccount/payouts
 
 ## Possible Errors
 
+| Code | Meaning | Likely Cause |
+--- | --- | --- | 
+| 201 | Insufficient funds | Not enough funds in the sender's wallet |
+| 400 | Bad request | Syntax error |
+| 401 | Malformed authorization | Incorrect API key |
+
