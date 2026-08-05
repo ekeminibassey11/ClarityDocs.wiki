@@ -34,3 +34,5 @@ URL - v1/businessAccount/payouts
 | fees.**amount** | String | Yes | Amount of money charged |
 | fees.**currency** | String | Yes | Currency used | 
 
+## Possible Errors
+
