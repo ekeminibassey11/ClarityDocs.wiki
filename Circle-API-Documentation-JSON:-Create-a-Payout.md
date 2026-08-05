@@ -2,7 +2,7 @@
 This documentation will help you know how to create a payout using Circle's API.
 
 ## Authentication
-All requests require an API key for authentication. Get your API key from [Sandbox](https://app-sandbox.circle.com/).
+All requests require an auth token for authentication. Get your auth token from [Sandbox](https://app-sandbox.circle.com/).
 
 **Authorization**: Bearer `<token>` where `<token>` is your auth key.
 
