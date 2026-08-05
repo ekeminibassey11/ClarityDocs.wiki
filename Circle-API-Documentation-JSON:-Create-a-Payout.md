@@ -51,3 +51,6 @@ Sample Response
 | 400 | Bad request | Syntax error |
 | 401 | Malformed authorization | Incorrect API key |
 
+
+_Note: This is a self-directed documentation sample created for portfolio purposes, based on Circle API._
+
