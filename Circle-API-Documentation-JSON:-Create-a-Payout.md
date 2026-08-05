@@ -12,9 +12,15 @@ HTTP Request - POST
 
 URL - v1/businessAccount/payouts
 
-### Parameters
+## Parameters
 
-<img width="665" height="646" alt="JSON Document" src="https://github.com/user-attachments/assets/e042f4ca-db1d-457a-80a7-fd54a987ce97" />
+Sample Request
+
+<img width="673" height="305" alt="Sample request" src="https://github.com/user-attachments/assets/fffc18f8-5a09-4c80-9ad5-89f62f1dd496" />
+
+Sample Response
+
+<img width="684" height="301" alt="Sample response" src="https://github.com/user-attachments/assets/3d4160b3-b763-4234-9898-f8213a10acb7" />
 
 | Name | Type | Required | Description |
 --- | --- | --- | --- | 
@@ -34,11 +40,14 @@ URL - v1/businessAccount/payouts
 | fees.**amount** | String | Yes | Amount of money charged |
 | fees.**currency** | String | Yes | Currency used | 
 
+## Response
+
+201 - Successfully created a payout
+
 ## Possible Errors
 
 | Code | Meaning | Likely Cause |
 --- | --- | --- | 
-| 201 | Insufficient funds | Not enough funds in the sender's wallet |
 | 400 | Bad request | Syntax error |
 | 401 | Malformed authorization | Incorrect API key |
 
