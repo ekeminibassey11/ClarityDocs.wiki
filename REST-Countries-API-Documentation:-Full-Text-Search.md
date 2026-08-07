@@ -46,7 +46,7 @@ Errors encountered usually include the message describing the failure.
  --- | --- | 
 | 200 | Successful |
 | 400 | Malformed request caused by empty query |
-| 401 | Missing, unauthirized, revoked or expired API key |
+| 401 | Missing, unauthorized, revoked, or expired API key |
 | 403 | Forbidden request. When limit is more than 100 on unpaid plans |
 | 405 | HTTP method not allowed. The only allowed method is `GET` |
 
