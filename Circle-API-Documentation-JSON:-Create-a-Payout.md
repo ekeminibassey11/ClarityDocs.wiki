@@ -12,15 +12,19 @@ HTTP Request - POST
 
 URL - v1/businessAccount/payouts
 
-## Parameters
+## Example
 
 Sample Request
 
-<img width="673" height="305" alt="Sample request" src="https://github.com/user-attachments/assets/fffc18f8-5a09-4c80-9ad5-89f62f1dd496" />
+`curl --request GET \
+  --url https://api-sandbox.circle.com/v1/businessAccount/payouts/{id} \
+  --header 'Authorization: Bearer <your-api-key>`
 
 Sample Response
 
 <img width="684" height="301" alt="Sample response" src="https://github.com/user-attachments/assets/3d4160b3-b763-4234-9898-f8213a10acb7" />
+
+## Parameters
 
 | Name | Type | Required | Description |
 --- | --- | --- | --- | 
