@@ -12,7 +12,7 @@ All requests require an API key. To get an API key, create an account with [REST
 
 **URL**: `https://api.restcountries.com/countries/v5?q={query}`
 
-## Parameters
+## Response Fields
 
 | Name | Type | Required | Description |
  --- | --- | --- | --- | 
