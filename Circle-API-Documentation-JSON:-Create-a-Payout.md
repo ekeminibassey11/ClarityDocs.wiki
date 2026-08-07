@@ -16,9 +16,21 @@ URL - v1/businessAccount/payouts
 
 Sample Request
 
-`curl --request GET \
-  --url https://api-sandbox.circle.com/v1/businessAccount/payouts/{id} \
-  --header 'Authorization: Bearer <your-api-key>`
+`curl --request POST \
+  --url https://api-sandbox.circle.com/v1/businessAccount/payouts \
+  --header 'Authorization: Bearer SAND_API_KEY:98bb1880fcca57d5c689a12da1fe3f88:b63beb8f1e75e4ef3e3545054858b073' \
+  --header 'Content-Type: application/json' \
+  --data '
+{
+  "idempotencyKey": "ba943ff1-ca16-49b2-ba55-1057e70ca5c7",
+  "destination": {
+    "id": "b8627ae8-732b-4d25-b947-1df8f4007a29"
+  },
+  "amount": {
+    "amount": "3.14"
+  }
+}
+'`
 
 Sample Response
 
