@@ -16,7 +16,9 @@ All requests require an API key. To get an API key, create an account with [REST
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| q | string | Yes | Search term to match against a country's name, capital or code |
+| q | string | Yes | Search term to partially match against a country's name, capital, or code |
+| limit | integer | No | This controls the number of responses. 1-100 on the free plan or up to 500 on the paid plan |
+| pretty | boolean | No | when set to `1` or `true`, formats the response with line breaks and indentation for readability. Omit for compact output. |
 
 ## Response Fields
 
@@ -40,7 +42,7 @@ _Note: The full response includes 80+ fields covering flags, borders, timezones,
 
 `const response = await fetch(
     'https://api.restcountries.com/countries/v5?q=stan&limit=5&pretty=1',
-    { headers: { 'Authorization': 'Bearer rc_live_3a6a11d721994953bbfa841efd926cd5' } }
+    { headers: { 'Authorization': 'Bearer <your-api-key>' } }
 );
 const data = await response.json();`
 
