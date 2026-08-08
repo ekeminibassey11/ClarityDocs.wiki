@@ -8,17 +8,16 @@ All requests require an auth token for authentication. Get your auth token from 
 
 ## Endpoint - Create a Payout
 
-HTTP Request - POST
+HTTP Request - `POST`
 
-URL - v1/businessAccount/payouts
-
+URL - `https://api-sandbox.circle.com/v1/businessAccount/payouts`
 ## Example
 
 Sample Request
 
 `curl --request POST \
   --url https://api-sandbox.circle.com/v1/businessAccount/payouts \
-  --header 'Authorization: Bearer SAND_API_KEY:98bb1880fcca57d5c689a12da1fe3f88:b63beb8f1e75e4ef3e3545054858b073' \
+  --header 'Authorization: Bearer <your-sandbox-api-key>' \
   --header 'Content-Type: application/json' \
   --data '
 {
@@ -38,23 +37,31 @@ Sample Response
 
 ## Parameters
 
+| Name | Type | Required | Description | Tested |
+--- | --- | --- | --- | --- | 
+| idempotency key | String | Yes | It is a universally unique identifier (UUID) | Yes |
+| sourceWalletId | String | Yes | Universally unique identifier of the sender's wallet | No |
+| destination | Object | Yes | This is the destination account | Yes |
+| destination.**type**  | String  | Yes | Type of payout. Example wire, cubix, sepa | Yes |
+| destination.**id** | String | Yes | Unique system generated identifier for the entity | Yes |
+| destination.**name** | String | Yes | Name of bank account | No |
+| amount | Object | Yes | Amount being paid out| Yes |
+| amount.**amount** | Number | Yes | Amount of money | Yes |
+| amount.**currency** | String | Yes | Currency used | Yes |
+|toAmount | Object | No | Used when requesting currency exchange | No |
+|toAmount.**amount** | Number | No | Amount of money | No |
+| toAmount.**currency** | String | No | Currency used | No | 
+
+
+_Note: `destination.id` must reference a bank account or wallet already registered with your Circle sandbox account (created via a separate destinations endpoint). Using a placeholder or unregistered ID will result in a `400 Bad Request`._
+## Response Fields
+
 | Name | Type | Required | Description |
 --- | --- | --- | --- | 
-| idempotency key | String | Yes | It is a universally unique identifier (UUID) |
-| sourceWalletId | Number | Yes | Universally unique identifier of the sender's wallet |
-| destination | Object | Yes | This is the destination account |
-| destination.**type**  | String  | Yes | Type of payout. Example wire, cubix, sepa |  
-| destination.**id** | String | Yes | Unique system generated identifier for the entity |
-| destination.**name** | String | Yes | Name of bank account |
-| amount | Object | Yes | |
-| amount.**amount** | Number | Yes | Amount of money |
-| amount.**currency** | String | Yes | Currency used |
-|toAmount | Object | Yes | Used when requesting currency exchange |
-|toAmount.**amount** | Number | Yes | Amount of money |
-| toAmount.**currency** | String | Yes | Currency used | 
 | fees | Object | Yes | Fees charged for the transaction |
 | fees.**amount** | String | Yes | Amount of money charged |
 | fees.**currency** | String | Yes | Currency used | 
+
 
 ## Response
 
@@ -65,7 +72,8 @@ Sample Response
 | Code | Meaning | Likely Cause |
 --- | --- | --- | 
 | 400 | Bad request | Syntax error |
-| 401 | Malformed authorization | Incorrect API key |
+| 401 | Malformed authorization | Incorrect destination ID |
+| 1112 | Fiat account not found | `destination.id` doesn't match a registered bank account in the sandbox |
 
 
 _Note: This is a self-directed documentation sample created for portfolio purposes, based on Circle API._
