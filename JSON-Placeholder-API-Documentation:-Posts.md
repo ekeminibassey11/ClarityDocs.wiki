@@ -19,7 +19,7 @@ GET /posts/{id}
 
 Name | Type | Required | Meaning
 --- | --- | --- | --- |
-Id | Integer | Yes | Unique identifier of the post to retrieve. |
+Id | integer | Yes | Unique identifier of the post to retrieve. |
 
 ### Sample Request
 
@@ -28,7 +28,7 @@ Id | Integer | Yes | Unique identifier of the post to retrieve. |
 ### Sample Response
  `{
     "userId": 1,
-    "id": 2,
+    "id": 1,
     "title": "qui est esse",
     "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
 }`
@@ -36,10 +36,10 @@ Id | Integer | Yes | Unique identifier of the post to retrieve. |
 ### Response Fields
 Name | Type | Meaning
 --- | --- | --- | 
-UserId | Integer | ID of the user who wrote the post |
-Id | Integer | Unique identifier of the post |
-Title | String | Title of the post |
-Body | String | The post's content |
+UserId | integer | ID of the user who wrote the post |
+Id | integer | Unique identifier of the post |
+Title | string | Title of the post |
+Body | string | The post's content |
 ---
 
 ## Create a Post
@@ -51,9 +51,9 @@ POST /posts
 
 Name | Type | Required | Meaning
 --- | --- | --- | --- |
-UserId | Integer | Yes | The ID of the author of the post |
-Title | String | Yes | Title of the post |
-Body | String | Yes | The post's content |
+UserId | integer | Yes | The ID of the author of the post |
+Title | string | Yes | Title of the post |
+Body | string | Yes | The post's content |
 
 ### Sample Request
 
@@ -95,10 +95,10 @@ curl -X POST https://jsonplaceholder.typicode.com/posts \
 
 Name | Type | Meaning
 --- | --- | --- | 
-Id | Integer | Unique identifier of the post that has been created |
-UserId | Integer | The ID of the author of the post |
-Title | String | Title of the post |
-Body | String | The post's content |
+Id | integer | Unique identifier of the post that has been created |
+UserId | integer | The ID of the author of the post |
+Title | string | Title of the post |
+Body | string | The post's content |
 ---
 
 ## Update a Post (PUT)
@@ -109,15 +109,15 @@ PUT /posts/{id}
 ### Path Parameters
 Name | Type | Required | Meaning
 --- | --- | --- | --- |
-Id | Integer | Yes | Unique identifier of the post to be updated |
+Id | integer | Yes | Unique identifier of the post to be updated |
 
 ### Body Parameters
 Name | Type | Required | Meaning
 --- | --- | --- | --- | 
-Id | Integer | Yes | Unique identifier of the post to be updated |
-UserId | Integer | Yes | The ID of the author of the post |
-Title | String | Yes | Post's updated title |
-Body | String | Yes | Post's updated content |
+Id | integer | Yes | Unique identifier of the post to be updated |
+UserId | integer | Yes | The ID of the author of the post |
+Title | string | Yes | Post's updated title |
+Body | string | Yes | Post's updated content |
 
 ### Sample Request
 
@@ -142,10 +142,10 @@ Body | String | Yes | Post's updated content |
 ### Response Fields
 Name | Type | Meaning
 --- | --- | --- | 
-Id | Integer | Unique identifier of the post that has been updated |
-UserId | Integer | The ID of the author of the updated post |
-Title | String | Title of the updated post |
-Body | String | The post's updated content |
+Id | integer | Unique identifier of the post that has been updated |
+UserId | integer | The ID of the author of the updated post |
+Title | string | Title of the updated post |
+Body | string | The post's updated content |
 ---
 
 *This is a self-directed documentation sample created for portfolio purposes, based on the public JSONPlaceholder API.*
